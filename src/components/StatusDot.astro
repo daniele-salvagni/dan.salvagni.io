@@ -1,0 +1,57 @@
+---
+import { type PostStatus, STATUS_DESCRIPTIONS } from '@/lib/posts';
+
+interface Props {
+  status: PostStatus;
+}
+
+const { status } = Astro.props;
+const label = `${status[0].toUpperCase()}${status.slice(1)}: ${
+  STATUS_DESCRIPTIONS[status].toLowerCase()
+}`;
+
+// The circle fills the whole 12x12 box (no inner padding), so CSS alignment
+// applies to the visible shape. The ring's outer edge, the half and the disc
+// all end at radius 6.
+const STROKE = 1.25;
+const R = 6 - STROKE / 2;
+// Withered's slash runs corner to corner of the ring, at 45 degrees.
+const D = +(R * Math.SQRT1_2).toFixed(3);
+---
+
+<svg class:list={['status-dot', status]} viewBox="0 0 12 12" role="img" aria-label={label}>
+  <title>{label}</title>
+  {(status === 'seed' || status === 'growing') && (
+    <circle cx="6" cy="6" r={R} fill="none" stroke="currentColor" stroke-width={STROKE} />
+  )}
+  {status === 'growing' && (
+    <path d={`M6 ${6 - R} A${R} ${R} 0 0 1 6 ${6 + R} Z`} fill="currentColor" />
+  )}
+  {status === 'evergreen' && <circle cx="6" cy="6" r="6" fill="currentColor" />}
+  {status === 'withered' && (
+    <g fill="none" stroke="currentColor" stroke-width={STROKE}>
+      <circle cx="6" cy="6" r={R} />
+      <path d={`M${6 + D} ${6 - D} L${6 - D} ${6 + D}`} />
+    </g>
+  )}
+</svg>
+
+<style>
+  /*
+   * seed: ring. growing: half. evergreen: disc. withered: faded slashed ring.
+   * Sized in em and centered on the x-height, like a bullet, so it lines up
+   * with lowercase text at any font size (mono meta line or serif list).
+   */
+  .status-dot {
+    display: inline-block;
+    width: 0.625em;
+    height: 0.625em;
+    color: var(--dim);
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  .withered {
+    color: var(--faint);
+  }
+</style>

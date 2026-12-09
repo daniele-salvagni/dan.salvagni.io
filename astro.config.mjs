@@ -1,53 +1,53 @@
-// @ts-check
-import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import {
+  transformerMetaHighlight,
   transformerNotationDiff,
   transformerNotationFocus,
-  transformerMetaHighlight,
 } from '@shikijs/transformers';
-import tailwindcss from '@tailwindcss/vite';
-
+import { defineConfig, fontProviders } from 'astro/config';
+import { figureCaptions } from './src/plugins/figureCaptions';
 import { targetBlank } from './src/plugins/targetBlank';
-import theme from 'shiki/themes/github-light-default.mjs';
+import { wrapTables } from './src/plugins/wrapTables';
 
-const customTheme = {
-  ...theme,
-  colors: {
-    ...theme.colors,
-    'editor.background': '#fafafa',
-  },
-};
-
-// https://astro.build/config
 export default defineConfig({
   site: 'https://dsalvagni.com',
-  vite: {
-    plugins: [tailwindcss()],
-    server: {
-      cors: {
-        origin: true,
-        credentials: true,
-      },
-    },
+  integrations: [mdx(), sitemap()],
+  // Projects (/s/) were merged into posts. Keep the old Color Goggles URL working.
+  redirects: {
+    '/s/color-goggles': '/b/color-goggles/',
   },
+  // Self-hosted at build time, with metric-matched fallbacks to limit layout shift.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'IBM Plex Serif',
+      cssVariable: '--font-serif',
+      weights: [400, 600],
+      styles: ['normal', 'italic'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'IBM Plex Mono',
+      cssVariable: '--font-mono',
+      weights: [400, 600],
+      styles: ['normal', 'italic'],
+      fallbacks: ['ui-monospace', 'Menlo', 'monospace'],
+    },
+  ],
   markdown: {
-    rehypePlugins: [[targetBlank, { domain: 'dsalvagni.com' }]],
+    processor: satteri({
+      hastPlugins: [targetBlank('dsalvagni.com'), wrapTables(), figureCaptions()],
+    }),
     shikiConfig: {
-      // Choose from Shiki's built-in themes (or add your own)
-      // https://github.com/shikijs/shiki/blob/main/docs/themes.md
-      // theme: customizedTheme,
-      // Add custom languages
-      // Note: Shiki has countless langs built-in, including .astro!
-      // https://github.com/shikijs/shiki/blob/main/docs/languages.md
-      langs: [],
-      // theme: "github-light",
-      theme: customTheme,
+      theme: 'github-light-default',
       transformers: [
         transformerNotationDiff(),
         transformerNotationFocus(),
         transformerMetaHighlight(),
       ],
-      // Disable word wrap to enable horizontal scrolling
       wrap: false,
     },
   },

@@ -1,11 +1,8 @@
-import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
+import { glob } from 'astro/loaders';
+import { defineCollection, z } from 'astro:content';
 
 const blog = defineCollection({
-  loader: glob({
-    pattern: ["*.md", "*.mdx"],
-    base: "./src/content/blog",
-  }),
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -13,29 +10,21 @@ const blog = defineCollection({
     modDate: z.coerce.date().optional(),
     author: z.string().optional(),
     emoji: z.string().optional(),
+    // Starred posts are highlighted in post lists.
+    starred: z.boolean().default(false),
     issue: z.number().optional(),
-    image: z.string().optional(),
-  }),
-});
-
-const software = defineCollection({
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    order: z.number(),
-    emoji: z.string().optional(),
+    status: z.enum(['seed', 'growing', 'evergreen', 'withered']).default('evergreen'),
+    // Drafts render only in dev (see getPosts in src/lib/posts.ts).
+    draft: z.boolean().default(false),
   }),
 });
 
 const notes = defineCollection({
-  loader: glob({
-    pattern: ["*.md", "*.mdx"],
-    base: "./src/content/notes",
-  }),
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: './src/content/notes' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
   }),
 });
 
-export const collections = { blog, software, notes };
+export const collections = { blog, notes };

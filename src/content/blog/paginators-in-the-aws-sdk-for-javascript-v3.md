@@ -3,8 +3,9 @@ issue: 11
 
 author: Daniele Salvagni
 title: "Paginators in the AWS SDK for Javascript V3"
-pubDate: "Oct 26, 2023"
-emoji: ☁️
+status: growing
+pubDate: 2023-10-26
+# emoji: ☁️
 
 description: >
   How many times have you found yourself implementing pagination manually while

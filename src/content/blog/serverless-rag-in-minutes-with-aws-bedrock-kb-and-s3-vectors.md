@@ -2,10 +2,10 @@
 issue: 18
 
 author: Daniele Salvagni
-title:
-  "Serverless RAG in minutes using AWS Bedrock Knowledge Bases and S3 Vectors"
-pubDate: "Oct 20, 2025"
-emoji: 🤖
+title: "Serverless RAG in minutes with AWS Bedrock KB and S3 Vectors"
+status: growing
+pubDate: 2025-10-20
+# emoji: 🤖
 
 description: >
   Build a simple serverless RAG pipeline using AWS Bedrock Knowledge Bases and

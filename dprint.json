@@ -1,0 +1,44 @@
+{
+  "lineWidth": 100,
+  "indentWidth": 2,
+  "useTabs": false,
+  "typescript": {
+    "quoteStyle": "alwaysSingle",
+    "jsx.quoteStyle": "preferDouble"
+  },
+  // .astro and .html. Script and style blocks are handed to the TS and CSS plugins.
+  "markup": {
+    "scriptIndent": true,
+    "styleIndent": true
+  },
+  "malva": {
+    "quotes": "preferSingle"
+  },
+  "markdown": {
+    "lineWidth": 80,
+    "textWrap": "maintain",
+    "emphasisKind": "underscores",
+    "strongKind": "asterisks"
+  },
+  "json": {},
+  "yaml": {},
+  "excludes": [
+    "**/node_modules",
+    "dist",
+    ".astro",
+    "package-lock.json",
+    "public",
+    "src-old",
+    "diagrams",
+    // Posts and notes are not formatted yet. Remove this line to include them.
+    "src/content"
+  ],
+  "plugins": [
+    "https://plugins.dprint.dev/typescript-0.96.1.wasm",
+    "https://plugins.dprint.dev/json-0.25.2.wasm",
+    "https://plugins.dprint.dev/markdown-0.28.2.wasm",
+    "https://plugins.dprint.dev/g-plane/malva-v0.16.0.wasm",
+    "https://plugins.dprint.dev/g-plane/markup_fmt-v0.27.6.wasm",
+    "https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm"
+  ]
+}

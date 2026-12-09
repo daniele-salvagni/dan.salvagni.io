@@ -3,8 +3,10 @@ issue: 10
 
 author: Daniele Salvagni
 title: "Show: Building custom effects inside a 1590A enclosure"
-pubDate: "Jan 3, 2020"
+status: evergreen
+pubDate: 2020-01-03
 emoji: 🎸
+starred: true
 
 description: >
   A gallery of the build process of two custom DIY guitar effects inside a 1590A

@@ -3,8 +3,10 @@ issue: 5
 
 author: Daniele Salvagni
 title: The Planck - An ortholinear keyboard
-pubDate: "Jul 29, 2022"
+status: evergreen
+pubDate: 2022-07-29
 emoji: ⌨️
+starred: true
 
 description: >
   My layout on the Plank, an ortholinear 40% keyboard. Why I like it more than

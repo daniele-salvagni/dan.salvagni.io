@@ -3,8 +3,9 @@ issue: 6
 
 author: Daniele Salvagni
 title: Wake On Lan using an ESP32 Telegram bot
-pubDate: "Aug 26, 2022"
-emoji: 🤖
+status: seed
+pubDate: 2022-11-26
+# emoji: 🤖
 
 description: >
   An embeddedd ESP32 M5Atom Telegram bot for sending a Wake-on-Lan magic packet

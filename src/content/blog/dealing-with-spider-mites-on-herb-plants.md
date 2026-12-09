@@ -3,8 +3,9 @@ issue: 14
 
 author: Daniele Salvagni
 title: "Dealing with spider mites on herb plants"
-pubDate: "Jul 05, 2024"
-emoji: 🌱
+status: seed
+pubDate: 2024-07-05
+# emoji: 🌱
 
 description: >
   Dealing with spider mites causing white spots damage on herb plants leaves.

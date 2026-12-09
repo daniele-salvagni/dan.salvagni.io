@@ -3,8 +3,9 @@ issue: 3
 
 author: Daniele Salvagni
 title: Hosting comments on GitHub for static websites
-pubDate: "Jun 18, 2017"
-emoji: 🛠️
+status: withered
+pubDate: 2017-06-18
+# emoji: 🛠️
 
 description: >
   How I'm hosting comments on GitHub for my static website with Vue.js and

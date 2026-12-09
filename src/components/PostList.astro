@@ -1,0 +1,87 @@
+---
+import StatusDot from '@/components/StatusDot.astro';
+import { formatMonth } from '@/lib/format';
+import { isStarred, type Post } from '@/lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** Dim titles, used for the archive. */
+  muted?: boolean;
+}
+
+const { posts, muted = false } = Astro.props;
+---
+
+<ul class:list={['post-list', { muted }]}>
+  {posts.map((post) => (
+    <li class:list={{ starred: isStarred(post) }}>
+      <time datetime={post.data.pubDate.toISOString()}>{formatMonth(post.data.pubDate)}</time>
+      {/* One line: whitespace before </a> would extend the highlight. */}
+      <a href={`/b/${post.id}/`}>{post.data.title}{isStarred(post) && (
+        <span class="sr-only"> (starred)</span>
+      )}</a>
+      <span class="status">
+        <StatusDot status={post.data.status} />
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-list {
+    list-style: none;
+  }
+
+  .post-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.3rem 0;
+  }
+
+  .post-list time {
+    flex-shrink: 0;
+    min-width: 7ch;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--dim);
+  }
+
+  .post-list a {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Starred posts: a highlighter stroke across the lower part of the title,
+   * in place of the underline. `clone` repeats it on every wrapped line.
+   */
+  .starred a {
+    --pen: var(--highlight);
+    text-decoration: none;
+    background: linear-gradient(transparent 50%, var(--pen) 50%, var(--pen) 92%, transparent 92%);
+    padding-inline: 0.1em;
+    margin-inline: -0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .status {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: 0.5rem;
+  }
+
+  .muted a {
+    color: var(--dim);
+  }
+
+  .muted a:hover {
+    color: var(--accent);
+  }
+
+  /* The archive stays quiet: same highlight, in grey. */
+  .muted .starred a {
+    --pen: var(--highlight-muted);
+  }
+</style>

@@ -1,10 +1,7 @@
 {
-  "[markdown]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[astro][typescript][javascript][json][jsonc][css][markdown][yaml]": {
+    "editor.defaultFormatter": "dprint.dprint",
     "editor.formatOnSave": true
-  },
-  "files.associations": {
-    "*.css": "tailwindcss"
   },
   "workbench.colorCustomizations": {
     "commandCenter.border": "#15202b99",
@@ -12,7 +9,7 @@
     "statusBar.background": "#dde16b",
     "statusBar.foreground": "#15202b",
     "statusBarItem.hoverBackground": "#d3d841",
-    "statusBarItem.remoteBackground": "#dde16b",
+    "statusBarItem.remoteBackground": "#209b9f",
     "statusBarItem.remoteForeground": "#15202b",
     "titleBar.activeBackground": "#dde16b",
     "titleBar.activeForeground": "#15202b",
@@ -23,7 +20,14 @@
     "activityBar.foreground": "#15202b",
     "activityBar.inactiveForeground": "#15202b99",
     "activityBarBadge.background": "#209ba0",
-    "activityBarBadge.foreground": "#e7e7e7"
+    "activityBarBadge.foreground": "#e7e7e7",
+    "activityBarTop.activeBackground": "#e7ea95",
+    "activityBarTop.background": "#e7ea95",
+    "activityBarTop.foreground": "#15202b",
+    "activityBarTop.inactiveForeground": "#15202b99",
+    "commandCenter.foreground": "#15202b",
+    "statusBar.debuggingBackground": "#dde16b",
+    "statusBar.debuggingForeground": "#15202b"
   },
   "peacock.color": "#dde16b"
 }
