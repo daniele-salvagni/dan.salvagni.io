@@ -1,77 +1,68 @@
 ---
-const { imageUrl, title, price, button, buttonUrl } = Astro.props;
+interface Props {
+  imageUrl: string;
+  title: string;
+  price?: string;
+  button?: string;
+  buttonUrl?: string;
+}
+
+const { imageUrl, title, price, button = 'View', buttonUrl } = Astro.props;
 ---
 
-<div class="product-container">
-  <div class="product-image">
-    <img src={imageUrl} alt={title} />
-  </div>
-  <div class="product-details">
-    <span class="product-title">{title}</span>
-    <div class="action-container">
-      <a href={buttonUrl} target="_blank">{button}</a>
-      <div class="product-price">{price}</div>
+<div class="product">
+  <img src={imageUrl} alt={title} loading="lazy" />
+  <div class="info">
+    <span class="name">{title}</span>
+    <div class="meta">
+      {price && <span>{price}</span>}
+      {buttonUrl && <a href={buttonUrl} target="_blank" rel="noopener">{button}</a>}
     </div>
   </div>
 </div>
 
 <style>
-  .product-container {
+  .product {
     display: flex;
-    width: 100%;
-    border: 1px solid #e0e0e0;
-    margin-bottom: 2em;
     align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    background: var(--surface);
   }
 
-  .product-image {
-    width: 20%;
-    margin: 1em 2em;
-  }
-
-  .product-image img {
-    width: 100%;
+  .product img {
+    flex-shrink: 0;
+    width: 6rem;
     height: auto;
+    margin: 0;
     filter: grayscale(100%);
-    /* object-fit:contain; */
+    mix-blend-mode: multiply;
+    transition: filter 0.2s;
   }
 
-  .product-details {
-    flex: 1; /* Take up the remaining width */
+  .product:hover img {
+    filter: none;
+  }
+
+  .info {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    margin: 1em;
+    gap: 0.35rem;
+    min-width: 0;
   }
 
-  .product-title {
-    font-size: 1em;
-    font-weight: bold;
-    margin-bottom: 1em;
+  .name {
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  .action-container {
+  .meta {
     display: flex;
     align-items: center;
-    gap: 1em;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    color: var(--dim);
   }
-
-  .product-price {
-    color: var(--gray-light);
-  }
-
-  /* "amazon" style */
-  /* .product-link {
-    background-color: #f0c14b;
-    border: 1px solid #a88734;
-    border-radius: 3px;
-    padding: 0.5em 1.5em;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    max-width: fit-content;
-  }
-
-  .product-link:hover {
-    background-color: #f4d078;
-  } */
 </style>

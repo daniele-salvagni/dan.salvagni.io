@@ -1,0 +1,184 @@
+---
+/**
+* A single-widget live demo of the aws-cidr-calculator userscript.
+* Renders a fragment that looks like an AWS console attribute row
+* (label + value), with the CIDR value underlined and hover-triggerable.
+* Hovering the value reveals the real popover the script would show.
+*
+* Kept isolated from the grid component on purpose: same visual language,
+* separate scope, easy to embed independently.
+*/
+---
+
+<div class="us-hover">
+  <div class="us-hover-target">
+    <span class="us-hover-label">IPv4 CIDR block</span>
+    <span class="us-cidr">172.16.16.0/20</span>
+  </div>
+  <div class="us-hover-arrow" aria-hidden="true"></div>
+  <div
+    class="us-popover"
+    role="img"
+    aria-label="Popover: 172.16.16.0/20 is private. Range 172.16.16.1 to 172.16.31.254. Total 4,096 addresses. Mask /20."
+  >
+    <div class="us-popover-topbar">
+      <span class="us-popover-badge">⚡ CIDR</span>
+      <span class="us-popover-title">172.16.16.0/20</span>
+      <span class="us-popover-tag">private</span>
+    </div>
+    <div class="us-popover-body">
+      <span class="k">Range</span>
+      <span class="v">172.16.16.1 <span class="mut">to</span> 172.16.31.254</span>
+      <span class="k">Total</span>
+      <span class="v">4,096 <span class="mut">addresses</span></span>
+      <span class="k">Mask</span>
+      <span class="v">/20</span>
+      <span class="k">Bits</span>
+      <span class="v us-bits">
+        <span class="net">10101100</span><span class="us-dot">.</span><span class="net"
+        >00010000</span><span class="us-dot">.</span><span class="net">0001</span><span class="host"
+        >0000</span><span class="us-dot">.</span><span class="host">00000000</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .us-hover {
+    margin: 1.5rem auto 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    /* Hug widest child (usually the popover) and center within the column. */
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  /* AWS-console-style attribute row: label + value on one line. */
+  .us-hover-target {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+  .us-hover-label {
+    color: var(--dim);
+  }
+  .us-cidr {
+    color: var(--fg);
+    text-decoration: underline dotted rgba(225, 29, 72, 0.55);
+    text-underline-offset: 2px;
+  }
+
+  /* Small tick suggesting the visual link between the hovered CIDR
+     and the popover below. */
+  .us-hover-arrow {
+    width: 1px;
+    height: 14px;
+    margin-left: 16ch;
+    background: var(--faint);
+    opacity: 0.5;
+  }
+
+  .us-popover {
+    align-self: flex-start;
+    margin-left: 4ch;
+    max-width: calc(100% - 4ch);
+    width: max-content;
+    background: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #cdd6f4;
+  }
+  .us-popover-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    background: #16162a;
+    border-bottom: 1px solid #2a2a4a;
+  }
+  .us-popover-badge {
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 10px;
+    color: #e0af68;
+    font-weight: 600;
+  }
+  .us-popover-title {
+    color: #cdd6f4;
+    font-size: 0.75rem;
+  }
+  .us-popover-tag {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: rgba(158, 206, 106, 0.15);
+    color: #9ece6a;
+    border: 1px solid rgba(158, 206, 106, 0.35);
+    margin-left: auto;
+  }
+  .us-popover-body {
+    padding: 8px 12px 10px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .us-popover-body .k {
+    color: #787c99;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding-top: 1px;
+  }
+  .us-popover-body .v {
+    color: #cdd6f4;
+    white-space: nowrap;
+  }
+  .us-popover-body .v .mut {
+    color: #787c99;
+  }
+
+  .us-bits {
+    letter-spacing: 0.5px;
+  }
+  .us-bits .net {
+    color: #e0af68;
+  }
+  .us-bits .host {
+    color: #4a4e6a;
+  }
+  .us-dot {
+    color: #787c99;
+    margin: 0 1px;
+  }
+
+  /* Narrow viewports: shrink offset and bit ruler so the nowrap line
+     stays inside the article column. */
+  @media (max-width: 520px) {
+    .us-popover {
+      margin-left: 2ch;
+      max-width: calc(100% - 2ch);
+    }
+    .us-hover-arrow {
+      margin-left: 14ch;
+    }
+    .us-popover-body {
+      padding: 6px 10px 8px;
+      column-gap: 10px;
+    }
+    .us-bits {
+      font-size: 10px;
+      letter-spacing: 0.3px;
+    }
+  }
+</style>

@@ -1,24 +1,34 @@
 {
   "name": "dsalvagni-com",
+  "version": "3.0.1",
   "type": "module",
-  "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "devhost": "astro dev --host",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "format": "prettier --ignore .gitignore --ignore .prettierignore --write .",
-    "format:check": "prettier --ignore .gitignore --ignore .prettierignore --check ."
+    "check": "astro check",
+    "format": "dprint fmt",
+    "format:check": "dprint check",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.15",
-    "@shikijs/transformers": "^3.8.1",
-    "@tailwindcss/vite": "^4.1.11",
-    "astro": "^5.12.3",
-    "shiki": "^3.9.0",
-    "tailwindcss": "^4.1.11"
+    "@astrojs/markdown-satteri": "^0.4.6",
+    "@astrojs/mdx": "^8.1.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@shikijs/transformers": "^4.5.0",
+    "astro": "^7.4.4",
+    "satori": "^0.63.2",
+    "satteri": "~0.10.5",
+    "sharp": "^0.35.5",
+    "shiki": "^4.5.0"
   },
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "@astrojs/check": "^0.9.12",
+    "dprint": "0.64.3",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  /** Id of the note being viewed, highlighted in the list. */
+  active?: string;
+}
+
+const { active } = Astro.props;
+const notes = (await getCollection('notes')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title)
+);
+---
+
+<nav class:list={['notes-nav', { 'has-active': active }]} aria-label="Notes">
+  {notes.map((note) => (
+    <a href={`/n/${note.id}/`} aria-current={note.id === active ? 'page' : undefined}>
+      {note.data.title}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .notes-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+  }
+
+  .has-active {
+    margin-bottom: var(--flow-lg);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .notes-nav a {
+    color: var(--dim);
+    text-decoration: none;
+  }
+
+  .notes-nav a:hover,
+  .notes-nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+
+  .notes-nav a[aria-current='page'] {
+    font-weight: 600;
+  }
+</style>

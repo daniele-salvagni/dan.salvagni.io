@@ -1,28 +1,210 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Head from '@/layouts/Head.astro';
-import Header from '@/layouts/Header.astro';
+import '@/styles/global.css';
+import { SITE } from '@/lib/site';
+import { Font } from 'astro:assets';
+import pkg from '../../package.json';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Share image path. Defaults to the generic /og/default.png. */
+  ogImage?: string;
+  type?: 'website' | 'article';
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogImage = '/og/default.png', type = 'website' } = Astro.props;
+
+const siteTitle = SITE.title;
+const pageTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+const pageDescription = description || SITE.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage, Astro.site);
+
+// Nav entries double as keyboard shortcuts: the first letter of each label.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const nav = [
+  { href: '/', label: 'home', active: path === '/' },
+  { href: '/b/', label: 'posts', active: path.startsWith('/b/') },
+  { href: '/n/', label: 'notes', active: path.startsWith('/n/') },
+];
 ---
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <Head title={title} description={description} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/duck.png" />
+    <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-serif" preload={[{ weight: 400, style: 'normal' }]} />
+    <Font cssVariable="--font-mono" preload={[{ weight: 400, style: 'normal' }]} />
   </head>
-  <!-- <Layout> -->
-  <body class="antialiased relative min-h-screen">
-    <div class="relative flex min-h-screen w-screen max-w-full flex-none flex-col justify-between">
-      <div class="flex grow flex-col">
-        <Header />
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a href="/" class="duck" aria-label={siteTitle}>
+          <img src="/duck.png" alt="" width="27" height="27" decoding="sync" fetchpriority="high" />
+        </a>
+        <nav aria-label="Main">
+          {nav.map(({ href, label, active }) => (
+            <a href={href} data-hotkey={label[0]} aria-current={active ? 'page' : undefined}>
+              <span class="hotkey">{label[0]}</span>{label.slice(1)}
+            </a>
+          ))}
+        </nav>
+        <span class="version">v{pkg.version}</span>
+      </header>
+
+      <main class="page">
         <slot />
-      </div>
+      </main>
+
+      <footer class="footer">
+        <span>human words, open <a href={SITE.repo} target="_blank" rel="noopener">code</a></span>
+        <a href="/rss.xml">rss</a>
+      </footer>
     </div>
-  </body><!-- </Layout> -->
+  </body>
 </html>
+
+<style>
+  .shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: calc(var(--measure) + var(--gutter) * 2);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: var(--text-sm);
+    color: var(--dim);
+  }
+
+  .duck {
+    display: flex;
+  }
+
+  .duck img {
+    height: 1.7rem;
+    width: auto;
+    filter: grayscale(100%);
+    transition: filter 0.15s;
+  }
+
+  .duck:hover img {
+    filter: none;
+  }
+
+  nav {
+    flex: 1;
+  }
+
+  nav a {
+    color: var(--dim);
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+
+  nav a + a::before {
+    content: '/';
+    margin: 0 0.5rem;
+    color: var(--faint);
+  }
+
+  .hotkey {
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  .hotkey::before {
+    content: '[';
+  }
+
+  .hotkey::after {
+    content: ']';
+  }
+
+  .version {
+    font-size: var(--text-xs);
+    color: var(--faint);
+  }
+
+  .page {
+    flex: 1;
+    width: 100%;
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    color: var(--dim);
+  }
+
+  @media (max-width: 40rem) {
+    .topbar {
+      gap: 1rem;
+      padding-top: 1.5rem;
+    }
+
+    .version {
+      display: none;
+    }
+
+    .page {
+      padding-top: 2rem;
+    }
+  }
+</style>
+
+<script>
+  // h / p / n jump to the matching nav entry.
+  const routes = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-hotkey]')].map((a) => [
+      a.dataset.hotkey,
+      a.getAttribute('href'),
+    ]),
+  );
+
+  document.addEventListener('keydown', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.isContentEditable || target.closest('input, textarea, select')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+
+    const path = routes.get(e.key);
+    if (path && window.location.pathname !== path) window.location.href = path;
+  });
+</script>

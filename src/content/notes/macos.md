@@ -36,4 +36,10 @@ title: macos
 
 ## Settings
 
+### Fix clipboard sharing between macOS and iOS
+
+```bash
+defaults write ~/Library/Preferences/com.apple.coreservices.useractivityd.plist ClipboardSharingEnabled 1
+```
+
 Here be dragons.

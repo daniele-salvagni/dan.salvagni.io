@@ -3,8 +3,9 @@ issue: 19
 
 author: Daniele Salvagni
 title: "Dense Model Serving on AWS EKS with Triton, vLLM, and GPU slicing"
-pubDate: "Nov , 2025"
-emoji: 🤖
+status: growing
+pubDate: 2025-11-12
+# emoji: 🤖
 
 description: >
   Achieving high-density GPU serving on Amazon EKS using Karpenter, Triton,

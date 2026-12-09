@@ -3,8 +3,9 @@ issue: 7
 
 author: Daniele Salvagni
 title: "AWS SAM and Typescript: building functions and layers"
-pubDate: "Nov 2, 2022"
-emoji: ☁️
+status: withered
+pubDate: 2022-11-02
+# emoji: ☁️
 
 description: >
   Addressing some issues when working with SAM using Typescript and Lambda

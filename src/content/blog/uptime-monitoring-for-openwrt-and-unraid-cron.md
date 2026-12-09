@@ -3,8 +3,9 @@ issue: 15
 
 author: Daniele Salvagni
 title: "Uptime monitoring for OpenWrt and Unraid"
-pubDate: "Nov 13, 2024"
-emoji: 🤖
+status: evergreen
+pubDate: 2024-11-13
+# emoji: 🤖
 
 description: >
   Using Uptime Kuma with Push URL to monitor the uptime of the internet

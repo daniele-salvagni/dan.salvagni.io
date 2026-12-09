@@ -3,8 +3,9 @@ issue: 8
 
 author: Daniele Salvagni
 title: "AWS SAM: Creating a REST API from a Swagger file"
-pubDate: "Nov 4, 2022"
-emoji: ☁️
+status: seed
+pubDate: 2022-11-04
+# emoji: ☁️
 
 description: >
   How to create a REST API starting from a Swagger/OpenAPI file. One advantage

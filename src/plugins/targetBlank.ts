@@ -1,18 +1,28 @@
-import type { RehypePlugin } from "@astrojs/markdown-remark";
-import { visit } from "unist-util-visit";
-import type { Element } from "hast";
+import { defineHastPlugin } from 'satteri';
 
-export const targetBlank: RehypePlugin = ({ domain = "" } = {}) => {
-  return (tree) => {
-    visit(tree, "element", (e: Element) => {
-      if (
-        e.tagName === "a" &&
-        e.properties?.href &&
-        e.properties.href.toString().startsWith("http") &&
-        !e.properties.href.toString().includes(domain)
-      ) {
-        e.properties!["target"] = "_blank";
-      }
-    });
-  };
-};
+/**
+ * Opens links to other sites in a new tab. A link counts as external when its
+ * host differs from `domain` and isn't a subdomain of it.
+ */
+export const targetBlank = (domain: string) =>
+  defineHastPlugin({
+    name: 'target-blank',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        const href = node.properties.href;
+        if (typeof href !== 'string' || !/^https?:\/\//.test(href)) return;
+
+        let host: string;
+        try {
+          host = new URL(href).hostname;
+        } catch {
+          return;
+        }
+        if (host === domain || host.endsWith(`.${domain}`)) return;
+
+        ctx.setProperty(node, 'target', '_blank');
+        ctx.setProperty(node, 'rel', ['noopener']);
+      },
+    },
+  });

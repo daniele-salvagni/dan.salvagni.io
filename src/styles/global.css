@@ -1,349 +1,556 @@
-@import 'tailwindcss';
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
 
-/* outline for debug */
-/* * {
-  outline: 1px solid fuchsia;
-} */
+:root {
+  /* Color. Five greys and one accent, nothing else. */
+  --bg: #fff;
+  --fg: #1c1917; /* text */
+  --dim: #78716c; /* secondary text, meta */
+  --faint: #a8a29e; /* markers, underlines, prefixes */
+  --rule: #e7e5e4; /* hairlines */
+  --surface: #f5f5f4; /* code blocks */
+  --accent: #e11d48; /* hover */
+  --highlight: rgb(250 204 21 / 0.4); /* highlighter pen: <mark>, starred posts */
+  --highlight-muted: rgb(168 162 158 / 0.2); /* starred posts in the archive */
 
-@font-face {
-  font-family: 'iAWriterQuattroS';
-  src: url('/fonts/iAWriterQuattroS-Regular.woff2') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  /* Fonts. --font-serif and --font-mono come from the Astro fonts config. */
+  --serif: var(--font-serif, Georgia, serif);
+  --mono: var(--font-mono, ui-monospace, monospace);
+
+  /* Type scale (16px root, follows the browser setting). */
+  --text-xs: 0.75rem; /* 12px  dates, footer, code blocks */
+  --text-sm: 0.8125rem; /* 13px  mono UI, labels */
+  --text-md: 0.875rem; /* 14px  tables, captions, footnotes */
+  --text-base: 0.9375rem; /* 15px  body */
+  --text-lg: 1.0625rem; /* 17px  h2 */
+  --text-xl: 1.375rem; /* 22px  page title */
+
+  --leading: 1.6;
+  --leading-tight: 1.25;
+
+  /* Vertical rhythm. */
+  --flow: 1.25rem; /* between blocks */
+  --flow-lg: 1.75rem; /* around figures, tables, rules */
+  --section: 2.75rem; /* above h2 */
+
+  /* Layout. */
+  --measure: 35rem; /* 560px text column */
+  --gutter: 2rem;
+  --pre-pad: 1rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  /* Always reserve the scrollbar's space, so the centered column doesn't
+     jump sideways between short and long pages. */
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--serif);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: var(--color-stone-200);
+  background: var(--rule);
 }
 
-html,
-body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  font-size: 13px;
-  font-family:
-    iAWriterQuattroS,
-    -apple-system,
-    BlinkMacSystemFont,
-    Segoe UI,
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    Fira Sans,
-    Droid Sans,
-    Helvetica Neue,
-    sans-serif;
-  letter-spacing: -0.01em;
-  /*image-rendering: crisp-edges;*/
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-header,
-section {
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-body::before {
-  --size: 10px;
-  content: '';
-  position: absolute;
-  height: 100vh;
-  width: 100%;
-  top: 0;
-  background-image: radial-gradient(#bbb 0.5px, #ffffff 0.5px);
-  background-size: var(--size) var(--size);
-  mask: linear-gradient(-20deg, transparent 60%, white);
-  z-index: -1;
-}
-
-section a[target='_blank']::after {
-  content: '↗';
-  color: var(--accent);
-  display: inline-block;
-  margin: 0 0.2em 0 0.2em;
-  font-weight: normal;
-  font-size: 0.9em;
-
-  transition-property: transform;
-  transition-duration: 0.2s;
-}
-section a[target='_blank']:hover::after {
-  background-clip: unset;
-  -webkit-background-clip: unset;
-  transform: translate(0.1rem, -0.1rem);
-}
-
-section a {
-  @apply underline hover:decoration-gray-700 hover:decoration-dotted;
-}
-
-@keyframes rainbow {
-  0% {
-    background-position: left;
-  }
-  50% {
-    background-position: right;
-  }
-  100% {
-    background-position: left;
-  }
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 0.2em;
+  transition: color 0.15s, text-decoration-color 0.15s;
 }
 
 a:hover {
-  color: rgba(0, 0, 0, 0);
-  background: linear-gradient(90deg, var(--color-pink-700) 0%, var(--color-pink-400) 100%);
-  background-size: 250% 250%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: rainbow 2s ease-in-out infinite;
-  text-decoration: underline;
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
-.astro-code {
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-    monospace;
-  /*padding: 1.33em 0;*/
-  margin-bottom: 2em;
-  line-height: 1.5;
-  @apply py-4;
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--mono);
 }
 
-.line {
-  display: inline;
-  /* padding-bottom: 0; */
-  padding: 0 1em;
-}
-.highlighted {
-  display: inline-block;
-  background-color: --alpha(var(--color-stone-300) / 30%);
-  width: 100%;
-  /* margin: 0 -1.5em; */
-  /* overflow: hidden; */
-  /* margin: 0 -12px; */
-  /* padding: 0 12px; */
-}
-.diff {
-  display: inline-block;
-  width: 100%;
-  /* margin: 0 -12px; */
-  /* padding: 0 12px; */
-}
-.diff.add {
-  /* background-color: #0505; */
-  background-color: rgba(0, 255, 0, 0.15);
-  /* margin: 0 -1.5em;
-  padding: 0 1.5em; */
-}
-.diff.remove {
-  background-color: rgba(255, 0, 0, 0.15);
-  /* margin: 0 -1.5em;
-  padding: 0 1.5em; */
-}
-.diff:before {
-  position: absolute;
-  left: 40px;
-}
-.has-focused .line {
-  filter: blur(0.095rem);
-}
-.has-focused .focused {
-  filter: blur(0);
-}
+/* ==========================================================================
+   Shared UI
+   ========================================================================== */
 
-/* ##################################### */
-
-h1 {
+/* Small mono italic line above content: section names, article meta. */
+.label {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--dim);
   margin-bottom: 0.75rem;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
 }
 
-h2 {
-  @apply scroll-mt-24 font-bold text-[1.125rem] mt-6 mb-3;
-  @apply scroll-mt-24 font-bold text-[1rem] mt-6 mb-3;
-  @apply uppercase;
+.title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  /* Fill the first line, only avoid a lone word on the last one. */
+  text-wrap: pretty;
+  margin-bottom: 1.75rem;
 }
 
-h2::before {
-  content: '## ';
-  @apply text-stone-500;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-h3 {
-  @apply scroll-mt-24 font-bold text-[1rem] mt-6 mb-3;
-  /*@apply uppercase;*/
+/* ==========================================================================
+   Prose: flow
+   Every block gets the same gap. Large blocks (code, figures, tables) get
+   more air, headings get the most, and the block after a heading sits close
+   to it. :where() keeps specificity flat so source order decides.
+   ========================================================================== */
+
+.prose {
+  overflow-wrap: break-word;
 }
 
-h3::before {
-  content: '### ';
-  @apply text-stone-500;
+.prose > * + * {
+  margin-top: var(--flow);
 }
 
-h4 {
-  @apply scroll-mt-24 font-bold text-[0.95rem] mt-6 mb-3;
+.prose > :where(figure, hr, .table-wrap, table, video, iframe, p:has(> img:only-child)),
+.prose > :where(figure, hr, .table-wrap, table, video, iframe, p:has(> img:only-child)) + * {
+  margin-top: var(--flow-lg);
 }
 
-p {
-  /* @apply text-xmedium leading-[1.75rem] text-gray-800 mb-6; */
-  @apply leading-[1.5rem] text-stone-800 mb-6;
-  /*@apply leading-[1.5rem] mb-6;*/
+.prose > :where(h2, h3, h4) {
+  margin-top: var(--section);
 }
 
-/* LINE NUMEBRS */
-
-.astro-code {
-  @apply rounded-md pl-8;
+.prose > :where(h3, h4) {
+  margin-top: 2rem;
 }
 
-.astro-code code {
-  /*@apply block leading-tight p-2 pl-1;*/
-  /*@apply block p-2 pl-1;*/
-  /*font-size: 17px;*/
-  /*border-left: 1px solid rgba(115, 138, 148, 0.4);*/
-  /*@apply border-l-1 border-stone-400;*/
-  counter-reset: step;
-  counter-increment: step 0;
+.prose > :where(h2, h3, h4) + * {
+  margin-top: 0.75rem;
 }
 
-.astro-code code .line {
-  @apply relative;
+.prose > :first-child {
+  margin-top: 0;
 }
 
-.astro-code code .line::before {
-  @apply absolute overflow-hidden w-5 h-4 -left-7 top-0 text-right text-stone-400/75;
-  @apply text-[0.9em];
-  content: counter(step);
-  counter-increment: step;
-  /*color: rgba(115, 138, 148, 0.4);*/
-}
-/*
-pre code .line .highlighted::before {
-  background-color: rgba(255, 255, 0, 0.15);
-}*/
-
-.giscus {
-  margin: 6em 0;
+.prose :is(p, li, blockquote, figcaption, td) {
+  text-wrap: pretty;
 }
 
-.prose p + p {
-  @apply mt-4;
+.prose p {
+  hanging-punctuation: first;
 }
 
-.prose blockquote {
-  @apply relative pl-6 pt-3 pb-3 my-6 text-stone-700 italic border-l-4 border-stone-300 bg-stone-50;
+/* ==========================================================================
+   Prose: headings
+   The Markdown prefix is part of the identity. On wide screens it hangs in
+   the margin so heading text lines up with the paragraphs.
+   ========================================================================== */
+
+.prose :is(h2, h3, h4) {
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
 }
 
-.prose blockquote p:last-child {
-  @apply mb-0;
-}
-/* .prose blockquote::before {
-  content: "“";
-  @apply absolute -left-3 -top-3 text-4xl text-stone-300;
-} */
-
-.prose ul,
-.prose ol {
-  @apply pl-6 mb-6 space-y-1 text-stone-800;
+.prose h2 {
+  font-size: var(--text-lg);
 }
 
-.prose ul {
-  list-style-type: disc;
-}
-.prose ul ul {
-  list-style-type: circle;
-}
-.prose ul ul ul {
-  list-style-type: square;
+.prose :is(h3, h4) {
+  font-size: var(--text-base);
 }
 
-.prose ol {
-  list-style-type: decimal;
-}
-.prose ol ol {
-  list-style-type: lower-alpha;
-}
-.prose ol ol ol {
-  list-style-type: lower-roman;
+.prose :is(h2, h3, h4)::before {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.875em;
+  font-weight: 400;
+  color: var(--faint);
 }
 
-.prose li {
-  @apply leading-6;
-}
-.prose li::marker {
-  @apply text-stone-500;
+.prose h2::before {
+  content: '##';
+  width: 3ch;
 }
 
-.prose hr {
-  @apply my-8 border-t border-stone-200;
+.prose h3::before {
+  content: '###';
+  width: 4ch;
 }
 
-/* .prose pre {
-  @apply overflow-auto rounded-none  ;
-} */
-
-/* .prose code {
-  @apply text-[0.95em] bg-stone-100 text-pink-700 px-1.5 py-0.5 rounded;
-} */
-
-/* .prose pre code {
-  @apply bg-transparent text-stone-900 px-0 py-0 rounded-none;
-} */
-
-.prose table {
-  @apply w-full text-left border-collapse my-6 text-sm;
+.prose h4::before {
+  content: '####';
+  width: 5ch;
 }
 
-.prose thead {
-  @apply bg-stone-100 text-stone-600 uppercase tracking-wide text-xs;
+@media (min-width: 45rem) {
+  .prose h2::before {
+    margin-left: -3ch;
+  }
+
+  .prose h3::before {
+    margin-left: -4ch;
+  }
+
+  .prose h4::before {
+    margin-left: -5ch;
+  }
 }
 
-.prose th,
-.prose td {
-  @apply border border-stone-200 px-3 py-2 align-top;
+/* ==========================================================================
+   Prose: inline
+   ========================================================================== */
+
+.prose :is(strong, b) {
+  font-weight: 600;
 }
 
-.prose tbody tr:nth-child(even) {
-  @apply bg-stone-50/60;
+.prose :not(pre) > code {
+  font-size: 0.875em;
 }
 
-.prose em {
-  @apply italic text-stone-700;
+.prose kbd {
+  font-size: 0.8125em;
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--rule);
+  border-bottom-color: var(--faint);
 }
 
-.prose strong {
-  @apply font-semibold text-stone-900;
+.prose mark {
+  background: var(--highlight);
+  color: inherit;
 }
 
-.prose img {
-  @apply max-w-full rounded-lg my-6 border border-stone-100 mx-auto block;
+.prose :is(del, s) {
+  color: var(--dim);
 }
-
-/* .prose a {
-  @apply font-medium text-stone-900 underline decoration-stone-300 hover:decoration-stone-500;
-} */
 
 .prose sup,
 .prose sub {
-  @apply text-xs leading-none;
+  font-size: 0.75em;
+  line-height: 0;
 }
 
-/* Definition lists */
-.prose dl {
-  @apply my-6 space-y-4;
+/* ==========================================================================
+   Prose: lists
+   ========================================================================== */
+
+.prose :is(ul, ol) {
+  padding-left: 1.5rem;
 }
 
-.prose dt {
-  @apply font-semibold text-stone-800;
+/* A list introduced by a paragraph belongs to it. */
+.prose > p + :is(ul, ol) {
+  margin-top: 0.75rem;
 }
 
-.prose dd {
-  @apply ml-4 text-stone-700;
+.prose ul {
+  list-style: none;
+}
+
+.prose ul > li {
+  position: relative;
+}
+
+.prose ul > li::before {
+  content: '-';
+  position: absolute;
+  left: -1.125rem;
+  font-family: var(--mono);
+  color: var(--faint);
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose ol > li::marker {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose li + li,
+.prose li > :is(ul, ol) {
+  margin-top: 0.25rem;
+}
+
+/* Loose lists (items with paragraphs) get paragraph-like gaps. */
+.prose li:has(> p) + li {
+  margin-top: 0.75rem;
+}
+
+.prose li > * + :is(p, pre, blockquote) {
+  margin-top: 0.5rem;
+}
+
+/* GFM task lists: the checkbox replaces the bullet. */
+.prose li:has(> input[type='checkbox'])::before {
+  content: none;
+}
+
+/* A plain square that hangs where the dash would be: empty or filled. */
+.prose li > input[type='checkbox'] {
+  appearance: none;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  margin: 0 0.4375rem 0 -1.125rem;
+  border: 1px solid var(--dim);
+  vertical-align: -0.03rem;
+}
+
+.prose li > input[type='checkbox']:checked {
+  background: var(--dim);
+  box-shadow: inset 0 0 0 2px var(--bg);
+}
+
+/* ==========================================================================
+   Prose: blocks
+   ========================================================================== */
+
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--dim);
+}
+
+.prose blockquote > * + * {
+  margin-top: 0.75rem;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.prose summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  color: var(--dim);
+}
+
+.prose summary:hover {
+  color: var(--fg);
+}
+
+.prose details[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+/* Code blocks. Shiki sets an inline background, hence !important. */
+/* 12px fits 72 columns in the 560px column, enough for the Planck keymaps. */
+.prose pre {
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  padding: 0.875rem var(--pre-pad);
+  overflow-x: auto;
+  tab-size: 2;
+  background-color: var(--surface) !important;
+}
+
+.prose pre :is(.highlighted, .diff) {
+  display: inline-block;
+  width: calc(100% + var(--pre-pad) * 2);
+  margin: 0 calc(var(--pre-pad) * -1);
+  padding: 0 var(--pre-pad);
+}
+
+.prose pre .highlighted {
+  background-color: var(--rule);
+}
+
+.prose pre .diff.add {
+  background-color: rgb(22 163 74 / 0.12);
+}
+
+.prose pre .diff.remove {
+  background-color: rgb(225 29 72 / 0.1);
+}
+
+.prose pre.has-focused .line:not(.focused) {
+  filter: blur(0.095rem);
+}
+
+/* Tables: horizontal rules only. */
+.prose .table-wrap {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 1px solid var(--faint);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data cells don't wrap, so wide tables scroll. Headers may wrap. */
+.prose :is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  vertical-align: top;
+}
+
+.prose td {
+  white-space: nowrap;
+}
+
+.prose :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.prose th {
+  font-weight: 600;
+  vertical-align: bottom;
+  text-wrap: balance;
+}
+
+.prose th:not([align]) {
+  text-align: left;
+}
+
+.prose thead th {
+  border-bottom: 1px solid var(--faint);
+}
+
+.prose tbody tr + tr > * {
+  border-top: 1px solid var(--rule);
+}
+
+/* Images and media: no frames. */
+.prose :is(img, video, iframe) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Inline images (emoticons and badges) inside running text. */
+.prose p img:not(:only-child),
+.prose li img,
+.prose a img {
+  display: inline;
+  height: 1.2em;
+  width: auto;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.prose figcaption {
+  margin-top: 0.625rem;
+  font-size: var(--text-md);
+  color: var(--dim);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Footnotes: references read as [1], like the [h]ome nav. */
+.prose [data-footnote-ref] {
+  font-family: var(--mono);
+  text-decoration: none;
+}
+
+.prose [data-footnote-ref]::before {
+  content: '[';
+}
+
+.prose [data-footnote-ref]::after {
+  content: ']';
+}
+
+.prose > .footnotes {
+  margin-top: var(--section);
+  padding-top: var(--flow);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-md);
+  color: var(--dim);
+}
+
+.prose .footnotes > h2:not(.sr-only) {
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.prose .footnotes > h2::before {
+  content: none;
+}
+
+.prose .footnotes li + li {
+  margin-top: 0.25rem;
+}
+
+.prose [data-footnote-backref] {
+  font-family: var(--mono);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Responsive and print
+   ========================================================================== */
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 1.25rem;
+    --pre-pad: var(--gutter);
+  }
+
+  /* Code blocks run edge to edge on phones to fit more columns. */
+  .prose pre {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+}
+
+@media print {
+  :root {
+    --fg: #000;
+    --dim: #444;
+  }
+
+  .topbar,
+  .footer,
+  .giscus-wrapper {
+    display: none;
+  }
+
+  .prose pre {
+    white-space: pre-wrap;
+  }
 }

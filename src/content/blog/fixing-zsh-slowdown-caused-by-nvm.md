@@ -3,8 +3,9 @@ issue: 9
 
 author: Daniele Salvagni
 title: "Fixing ZSH slowdown caused by NVM"
-pubDate: "Nov 18, 2022"
-emoji: 🛠️
+status: seed
+pubDate: 2022-12-08
+# emoji: 🛠️
 
 description: >
   After profiling zsh I found out that nvm was the reason of the slow startup
