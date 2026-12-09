@@ -1,4 +1,6 @@
 ---
+issue: 21
+
 title: "re:Invent 2026: my journey, and what's new about AI"
 description: "At re:Invent 2026, AWS split AI work into parts and matched each to the right resource: a chip just for decode, model routing in Bedrock, and DuckDB from laptop to Athena. Plus my trip from Zurich to LA, Las Vegas and DC."
 pubDate: 2026-12-10
